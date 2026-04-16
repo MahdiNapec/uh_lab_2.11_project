@@ -1,0 +1,27 @@
+services: 
+  frontend: 
+    image: angular-frontend
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    volumes: 
+      - ./frontend:/app
+       - /app/node_modules 
+    command: npx ng serve --host 0.0.0.0 --poll 2000
+
+  backend: 
+    image: express-backend
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes: 
+      - ./backend:/app
+      - /app/node_modules 
+    command: npm start
+  nginx: 
+    image: nginx
+    ports: 
+      - 8080:80
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf
+
